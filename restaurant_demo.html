@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="origin">
 <title>Recherche Restaurants — Démo</title>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
@@ -308,7 +309,8 @@ body {
 .leaflet-popup-tip { background: var(--bg2) !important; }
 .leaflet-popup-content { font-family: var(--font) !important; font-size: 12px !important; line-height: 1.6 !important; }
 .leaflet-popup-content strong { color: var(--accent) !important; display: block; margin-bottom: 3px; }
-.leaflet-tile { filter: brightness(0.85) saturate(0.6) invert(1) hue-rotate(180deg); }
+.leaflet-control-attribution { background: rgba(17,18,20,.7) !important; color: #888 !important; font-size: 10px !important; }
+.leaflet-control-attribution a { color: #aaa !important; }
 
 /* Presets */
 .presets {
@@ -410,11 +412,13 @@ let activeCard = null;
 
 function initMap(lat, lon) {
   if (!map) {
-    map = L.map('demo-map', { zoomControl: true, attributionControl: false })
+    map = L.map('demo-map', { zoomControl: true, attributionControl: true })
       .setView([lat, lon], 15);
 
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 19
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+      subdomains: 'abcd',
+      maxZoom: 19,
+      attribution: '&copy; OpenStreetMap &copy; CARTO'
     }).addTo(map);
   } else {
     map.setView([lat, lon], 15);
@@ -491,10 +495,22 @@ async function launchSearch() {
       </div>`;
 
     // 2. Overpass
-    const query = `[out:json];node["amenity"="restaurant"](around:2000,${lat},${lon});out body 20;`;
-    const ovUrl = `https://overpass-api.de/api/interpreter?data=${encodeURIComponent(query)}`;
-    const ovResp = await fetch(ovUrl);
-    const ovData = await ovResp.json();
+    const query = `[out:json][timeout:20];node["amenity"="restaurant"](around:2000,${lat},${lon});out body 20;`;
+    const servers = [
+      'https://overpass-api.de/api/interpreter',
+      'https://overpass.kumi.systems/api/interpreter',
+      'https://overpass.private.coffee/api/interpreter'
+    ];
+    let ovData = null;
+    for (const server of servers) {
+      try {
+        const ovResp = await fetch(`${server}?data=${encodeURIComponent(query)}`);
+        if (!ovResp.ok) continue;
+        ovData = await ovResp.json();
+        break;
+      } catch (e) { /* on essaie le serveur suivant */ }
+    }
+    if (!ovData) throw new Error('Overpass indisponible');
     const restaurants = (ovData.elements || []);
 
     // Build results
