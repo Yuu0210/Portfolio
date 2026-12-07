@@ -123,7 +123,7 @@
   document.querySelectorAll('[data-demo]').forEach(function (a) {
     a.addEventListener('click', function (e) {
       e.preventDefault();
-      title.textContent = a.getAttribute('data-demo');
+      title.textContent = a.closest('.proj').querySelector('h3').textContent;
       frame.src = a.getAttribute('href');
       dlg.showModal();
       document.body.style.overflow = 'hidden';
@@ -137,4 +137,137 @@
   document.getElementById('demo-close').addEventListener('click', function () { dlg.close(); });
   dlg.addEventListener('close', reset);
   dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+})();
+
+// Bascule FR/EN : le français reste dans le HTML, l'anglais vient de ce dictionnaire
+(function () {
+  const EN = {
+    'meta.title': 'Léon Chacornac – Video game & 3D portfolio',
+    'meta.desc': 'Léon Chacornac, BUT Computer Science student. Video games, 3D and application development.',
+    'lang.aria': 'Switch to French',
+    'nav.games': 'Games &amp; 3D',
+    'nav.stage': 'Internship',
+    'nav.others': 'Other projects',
+    'nav.path': 'Background',
+    'nav.skills': 'Skills',
+    'hero.h1': 'I make games and 3D worlds.',
+    'hero.p': 'Léon Chacornac, 3<sup>rd</sup> year of the BUT Informatique (Computer Science degree) in Arles. I am looking for a work-study position in development for 2026–2027.',
+    'hero.stage': '12-week internship at IMCA Provence in 2026 →',
+    'hero.btn1': 'See my games',
+    'hero.btn2': 'Download my CV',
+    'games.h2': 'Video games &amp; 3D',
+    'anna.alt': 'Screenshot of the game Anna\'s Resilience: a knight in a pixel art camp',
+    'anna.badge': 'Students\' Favorite, Dev\'Art 2025',
+    'anna.p1': 'A game made in 32 hours during my first year of BUT, with two friends, for the Dev\'Art competition (April 2025). The theme was resilience: each time you die, you start over, but stronger.',
+    'anna.p2': 'I handled the character, all the environments and the collisions.',
+    'tag.team': 'Team of 3',
+    'fps.h': 'FPS scene',
+    'fps.p': 'Unity and C#: colliders, Rigidbody, crosshair, animated doors that open on interaction.',
+    'roll.p': 'A ball to roll around and collect cubes, with walls, score, victory zone and obstacles.',
+    'ogl.h': 'OpenGL rendering',
+    'ogl.p': 'Loading OBJ models with their normals, then Phong lighting.',
+    'soon.h': 'Game project in progress',
+    'soon.p': 'This year\'s group project will show up here as soon as there is something to show.',
+    'stage.h2': 'Internship at IMCA Provence',
+    'stage.role': 'Developer intern',
+    'stage.meta': 'IMCA Provence, Sorgues · April – June 2026 · 12 weeks',
+    'stage.badge': 'Final defense passed',
+    'stage.intro': 'My first real internship in a company, around two missions: automating administrative tasks, and developing tools for video equipment.',
+    'auto.h': 'Automation',
+    'auto.p': 'Google Apps Script scripts to process applications automatically: processing pipeline and document generation.',
+    'wp.h': 'WordPress website',
+    'wp.p': 'Maintenance and evolution of imca-provence.com: Astra child theme, Elementor, backups, CSS fixes and mobile display.',
+    'dve.h': 'Video animation in C#',
+    'dve.p': 'Program using the Blackmagic ATEM SDK to animate the DVE parameters of a video switcher.',
+    'macro.h': 'Macro tool in C++',
+    'macro.p': 'Tool that extracts and sends the macros of an ATEM switcher using the same SDK.',
+    'others.h2': 'Other projects',
+    'lol.p': 'Typing test based on Yunara\'s lore (League of Legends), with letter-by-letter visual feedback and WPM calculation.',
+    'fox.p': 'Desktop application that automatically grades students\' Bash scripts, for teachers.',
+    'pp.h': 'Le Petit Prince app',
+    'pp.p': 'Mobile application for a primary school: news, photo galleries and event calendar.',
+    'resto.h': 'Restaurant finder',
+    'resto.p': 'Leaflet map of restaurants within a 2 km radius around any address in France.',
+    'volley.badge': 'Sport Prize, NSI Trophy 2024, Montpellier',
+    'volley.p': 'Made in my final year of high school for the NSI Trophy (sport theme, just before the Olympics). A score counter that follows the rules of volleyball.',
+    'agenda.h': 'Digital agenda',
+    'agenda.p': '1st-year BUT project (S1): a calendar to manage events, in C++.',
+    'poly.h': 'Polynomial calculator',
+    'poly.p': '1st-year BUT project (S2): a calculator to manipulate polynomials, in C++.',
+    'btn.play': 'Play the demo',
+    'btn.test': 'Try the demo',
+    'btn.video': 'Watch the video',
+    'details': 'Details',
+    'lol.d': '<ul><li>Text to retype in 60 seconds</li><li>Visual alerts at 20 s and 10 s</li><li>Correct and incorrect words underlined</li><li>Game history kept in the global state</li></ul><p><b>Architecture:</b> state management with useReducer and the Context API. The START_TIMER, TICK, NEXT_WORD, END_GAME and RESTART actions are handled in a reducer, and the display is split into components (Timer, WordDisplay, InputArea, Results).</p>',
+    'fox.d': '<ul><li>Each script runs in an isolated Docker container (limited memory and CPU)</li><li>Analysis by keywords and code structures</li><li>Plagiarism detection</li><li>Results export to PDF or CSV</li><li>User accounts, history and statistics</li></ul><p><b>Architecture:</b> CustomTkinter interface, then business logic (exercises, criteria, evaluations), then Docker sandbox. File storage is encrypted.</p>',
+    'pp.d': '<ul><li>Login with a “Remember me” option</li><li>Articles with search, photos and favorites</li><li>Collapsible photo galleries with captions</li><li>Favorites stored on the phone (AsyncStorage)</li><li>Automatic light or dark theme</li></ul><p><b>Architecture:</b> Expo Router with a login screen, a tab bar (home and favorites, articles, galleries, calendar) and a school info window. Data comes from an authenticated REST API.</p>',
+    'resto.d': '<ul><li>Address converted to coordinates with the Adresse API (data.gouv.fr)</li><li>Restaurants fetched with Overpass (OpenStreetMap), 20 at most</li><li>Name, cuisine, opening hours and address displayed</li><li>Mobile-friendly display</li></ul><p><b>Architecture:</b> object-oriented programming with three classes: Restaurant (the model), APIService (geocoding and OSM) and ApplicationRestaurants (controller and map).</p>',
+    'volley.d': '<ul><li>At each point, the score is written to a text file</li><li>OBS reads this file to display the score in the live stream</li><li>Used to broadcast a match, visible on the IMCA Provence YouTube channel</li></ul><p><b>Architecture:</b> the Python program updates the text file, and the streaming software picks it up.</p>',
+    'agenda.d': '<ul><li>Create an event</li><li>Delete an event</li><li>Export and save events</li></ul><p><b>Architecture:</b> object-oriented programming in C++, with data management.</p>',
+    'poly.d': '<ul><li>Add polynomials</li><li>Sum several polynomials</li><li>Store results at a given index</li></ul><p><b>Architecture:</b> object-oriented programming in C++, with applied math concepts.</p>',
+    'com.comm': '<b>Communication:</b> scientific poster on sustainable travel (Booking.com Sustainable Travel badge) and flyer for the BUT Informatique in Arles (track A, QR code).',
+    'path.h2': 'Background',
+    'tl1.b': '2024 – present',
+    'tl1.p': 'BUT Informatique, IUT d\'Aix-Marseille (Arles), track A: application development.',
+    'tl2.b': 'April – June 2026',
+    'tl2.p': '12-week developer internship at IMCA Provence, in Sorgues (details above).',
+    'tl3.b': 'April 2025',
+    'tl3.p': 'Students\' Favorite at the IUT\'s Dev\'Art competition, for Anna\'s Resilience.',
+    'tl4.p': 'Sport Prize at the NSI Trophy in Montpellier, for my volleyball score counter.',
+    'tl5.p': 'High school diploma at lycée Jean Vilar (Villeneuve-lès-Avignon), NSI and math specialties.',
+    'com.interests': '<b>Interests:</b> video games, development, volleyball, photography, film, music, sport.',
+    'skills.h2': 'Skills',
+    'me.alt': 'Photo of Léon Chacornac',
+    's1.h': 'Games &amp; 3D',
+    's1.p': '<b>Godot</b> (Anna\'s Resilience), <b>Unity and C#</b> (FPS scene, Roll A Ball), <b>C++ and OpenGL</b> (OBJ loading, Phong lighting).',
+    's2.p': '<b>HTML/CSS, JavaScript, TypeScript</b>, <b>React</b> with Vite (LoL Typing Test), <b>Webpack</b>, <b>Bootstrap</b> and Leaflet for the restaurant map. I also care about UI/UX.',
+    's3.p': '<b>React Native with Expo Router</b>: Le Petit Prince school app, with login, favorites and REST API.',
+    's4.h': 'Back-end &amp; data',
+    's4.p': '<b>Node.js / Express</b> and <b>SQLite</b> (DAO, Factory), <b>MongoDB</b> and <b>Redis</b> currently in my NoSQL course.',
+    's5.h': 'Tools &amp; automation',
+    's5.p': '<b>Python</b> (FoxCorrector, volleyball scoring), <b>Bash</b>, <b>Docker</b>, <b>Git/GitHub</b>, <b>Google Apps Script</b>, <b>WordPress</b>.',
+    's6.h': 'Video hardware',
+    's6.p': '<b>C# and C++ with the Blackmagic ATEM SDK</b> during my internship, to control a video switcher.',
+    'contact.p': 'An internship, a project, a question? Write to me. I am based in Arles.',
+    'demo.aria': 'Demo',
+    'demo.close': 'Close',
+    'demo.frame': 'Project demo'
+  };
+
+  const ATTRS = [['alt', 'alt'], ['aria', 'aria-label'], ['title', 'title'], ['content', 'content']];
+  const frTitle = document.title;
+  const btn = document.getElementById('lang');
+
+  /** Applique la langue demandée ('fr' ou 'en') à toute la page */
+  function apply(lang) {
+    const en = lang === 'en';
+    document.documentElement.lang = lang;
+    document.title = en ? EN['meta.title'] : frTitle;
+
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      if (el.dataset.fr === undefined) el.dataset.fr = el.innerHTML;
+      el.innerHTML = en && EN[el.dataset.i18n] !== undefined ? EN[el.dataset.i18n] : el.dataset.fr;
+    });
+
+    ATTRS.forEach(function (pair) {
+      const key = 'data-i18n-' + pair[0];
+      const store = 'fr-' + pair[1];
+      document.querySelectorAll('[' + key + ']').forEach(function (el) {
+        if (!el.hasAttribute('data-' + store)) el.setAttribute('data-' + store, el.getAttribute(pair[1]));
+        const k = el.getAttribute(key);
+        el.setAttribute(pair[1], en && EN[k] !== undefined ? EN[k] : el.getAttribute('data-' + store));
+      });
+    });
+
+    btn.textContent = en ? 'FR' : 'ENG';
+    try { localStorage.setItem('lang', lang); } catch (e) {}
+  }
+
+  btn.addEventListener('click', function () {
+    apply(document.documentElement.lang === 'en' ? 'fr' : 'en');
+  });
+
+  let saved = null;
+  try { saved = localStorage.getItem('lang'); } catch (e) {}
+  if (saved === 'en') apply('en');
 })();

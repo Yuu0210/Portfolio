@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Léon Chacornac – Portfolio jeux vidéo & 3D</title>
-<meta name="description" content="Léon Chacornac, étudiant en BUT Informatique. Jeux vidéo, 3D et développement applicatif.">
+<meta name="description" data-i18n-content="meta.desc" content="Léon Chacornac, étudiant en BUT Informatique. Jeux vidéo, 3D et développement applicatif.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
@@ -15,183 +15,184 @@
 <header class="top">
   <a class="logo" href="#haut">Léon Chacornac</a>
   <nav>
-    <a href="#jeux">Jeux & 3D</a>
-    <a href="#stage">Stage</a>
-    <a href="#autres">Autres projets</a>
-    <a href="#parcours">Parcours</a>
-    <a href="#competences">Compétences</a>
+    <a href="#jeux" data-i18n="nav.games">Jeux & 3D</a>
+    <a href="#stage" data-i18n="nav.stage">Stage</a>
+    <a href="#autres" data-i18n="nav.others">Autres projets</a>
+    <a href="#parcours" data-i18n="nav.path">Parcours</a>
+    <a href="#competences" data-i18n="nav.skills">Compétences</a>
     <a href="#contact">Contact</a>
   </nav>
+  <button type="button" id="lang" class="lang" data-i18n-aria="lang.aria" aria-label="Passer en anglais">ENG</button>
 </header>
 
 <main id="haut">
   <section class="hero">
     <canvas id="scene" aria-hidden="true"></canvas>
     <div class="hero-text">
-      <h1>Je fais des jeux et des mondes en 3D.</h1>
-      <p>Léon Chacornac, 3<sup>e</sup> année de BUT Informatique à Arles. Je cherche une alternance en développement pour 2026–2027.</p>
-      <p><a class="stage-link" href="#stage">Stage de 12 semaines chez IMCA Provence en 2026 →</a></p>
+      <h1 data-i18n="hero.h1">Je fais des jeux et des mondes en 3D.</h1>
+      <p data-i18n="hero.p">Léon Chacornac, 3<sup>e</sup> année de BUT Informatique à Arles. Je cherche une alternance en développement pour 2026–2027.</p>
+      <p><a class="stage-link" href="#stage" data-i18n="hero.stage">Stage de 12 semaines chez IMCA Provence en 2026 →</a></p>
       <div class="btns">
-        <a class="btn main" href="#jeux">Voir mes jeux</a>
-        <a class="btn" href="Image/CV_Chacornac_Leon.pdf">Télécharger mon CV</a>
+        <a class="btn main" href="#jeux" data-i18n="hero.btn1">Voir mes jeux</a>
+        <a class="btn" href="Image/CV_Chacornac_Leon.pdf" data-i18n="hero.btn2">Télécharger mon CV</a>
       </div>
     </div>
   </section>
 
   <section id="jeux" class="block">
-    <h2>Jeux vidéo & 3D</h2>
+    <h2 data-i18n="games.h2">Jeux vidéo & 3D</h2>
 
     <article class="feature">
-      <img src="Image/devart.png" alt="Capture du jeu Anna's Resilience : un chevalier dans un camp en pixel art">
+      <img src="Image/devart.png" data-i18n-alt="anna.alt" alt="Capture du jeu Anna's Resilience : un chevalier dans un camp en pixel art">
       <div>
-        <p class="badge">Coup de cœur des étudiants, Dev'Art 2025</p>
+        <p class="badge" data-i18n="anna.badge">Coup de cœur des étudiants, Dev'Art 2025</p>
         <h3>Anna's Resilience</h3>
-        <p>Un jeu fait en 32h pendant ma première année de BUT, avec deux amis, pour le concours Dev'Art (avril 2025). Le thème était la résilience : à chaque mort, on recommence, mais plus fort.</p>
-        <p>Je me suis occupé du personnage, de tous les décors et des collisions.</p>
-        <ul class="tags"><li>Godot</li><li>Pixel art</li><li>Équipe de 3</li><li>32h</li></ul>
+        <p data-i18n="anna.p1">Un jeu fait en 32h pendant ma première année de BUT, avec deux amis, pour le concours Dev'Art (avril 2025). Le thème était la résilience : à chaque mort, on recommence, mais plus fort.</p>
+        <p data-i18n="anna.p2">Je me suis occupé du personnage, de tous les décors et des collisions.</p>
+        <ul class="tags"><li>Godot</li><li>Pixel art</li><li data-i18n="tag.team">Équipe de 3</li><li>32h</li></ul>
       </div>
     </article>
 
     <div class="grid3">
       <article class="card">
-        <h3>Scène FPS</h3>
-        <p>Unity et C# : colliders, Rigidbody, viseur, portes animées qui s'ouvrent à l'interaction.</p>
+        <h3 data-i18n="fps.h">Scène FPS</h3>
+        <p data-i18n="fps.p">Unity et C# : colliders, Rigidbody, viseur, portes animées qui s'ouvrent à l'interaction.</p>
         <ul class="tags"><li>Unity</li><li>C#</li></ul>
       </article>
       <article class="card">
         <h3>Roll A Ball</h3>
-        <p>Une balle à rouler pour ramasser des cubes, avec murs, score, zone de victoire et obstacles.</p>
+        <p data-i18n="roll.p">Une balle à rouler pour ramasser des cubes, avec murs, score, zone de victoire et obstacles.</p>
         <ul class="tags"><li>Unity</li><li>C#</li></ul>
       </article>
       <article class="card">
-        <h3>Rendu OpenGL</h3>
-        <p>Chargement de modèles OBJ avec leurs normales, puis éclairage de Phong.</p>
+        <h3 data-i18n="ogl.h">Rendu OpenGL</h3>
+        <p data-i18n="ogl.p">Chargement de modèles OBJ avec leurs normales, puis éclairage de Phong.</p>
         <ul class="tags"><li>C++</li><li>OpenGL</li></ul>
       </article>
     </div>
 
     <article class="card soon">
-      <h3>Projet de jeu en cours</h3>
-      <p>Le projet de groupe de cette année arrive ici dès qu'il y a quelque chose à montrer.</p>
+      <h3 data-i18n="soon.h">Projet de jeu en cours</h3>
+      <p data-i18n="soon.p">Le projet de groupe de cette année arrive ici dès qu'il y a quelque chose à montrer.</p>
     </article>
   </section>
 
   <section id="stage" class="block">
-    <h2>Stage chez IMCA Provence</h2>
+    <h2 data-i18n="stage.h2">Stage chez IMCA Provence</h2>
     <div class="stage-head">
       <div>
-        <h3>Stagiaire développeur</h3>
-        <p>IMCA Provence, Sorgues · avril – juin 2026 · 12 semaines</p>
+        <h3 data-i18n="stage.role">Stagiaire développeur</h3>
+        <p data-i18n="stage.meta">IMCA Provence, Sorgues · avril – juin 2026 · 12 semaines</p>
       </div>
-      <span class="badge">Soutenance validée</span>
+      <span class="badge" data-i18n="stage.badge">Soutenance validée</span>
     </div>
-    <p class="stage-intro">Mon premier vrai stage en entreprise, autour de deux missions : automatiser des tâches administratives, et développer des outils pour du matériel vidéo.</p>
+    <p class="stage-intro" data-i18n="stage.intro">Mon premier vrai stage en entreprise, autour de deux missions : automatiser des tâches administratives, et développer des outils pour du matériel vidéo.</p>
     <div class="grid2">
       <article class="card">
-        <h3>Automatisation</h3>
-        <p>Scripts Google Apps Script pour traiter les candidatures de façon automatique : pipeline de traitement et génération de documents.</p>
+        <h3 data-i18n="auto.h">Automatisation</h3>
+        <p data-i18n="auto.p">Scripts Google Apps Script pour traiter les candidatures de façon automatique : pipeline de traitement et génération de documents.</p>
         <ul class="tags"><li>Google Apps Script</li></ul>
       </article>
       <article class="card">
-        <h3>Site WordPress</h3>
-        <p>Maintenance et évolution de imca-provence.com : thème enfant Astra, Elementor, sauvegardes, correctifs CSS et affichage mobile.</p>
+        <h3 data-i18n="wp.h">Site WordPress</h3>
+        <p data-i18n="wp.p">Maintenance et évolution de imca-provence.com : thème enfant Astra, Elementor, sauvegardes, correctifs CSS et affichage mobile.</p>
         <ul class="tags"><li>WordPress</li><li>Elementor</li><li>CSS</li></ul>
       </article>
       <article class="card">
-        <h3>Animation vidéo en C#</h3>
-        <p>Programme avec le SDK Blackmagic ATEM pour animer les paramètres DVE d'un mélangeur vidéo.</p>
+        <h3 data-i18n="dve.h">Animation vidéo en C#</h3>
+        <p data-i18n="dve.p">Programme avec le SDK Blackmagic ATEM pour animer les paramètres DVE d'un mélangeur vidéo.</p>
         <ul class="tags"><li>C#</li><li>SDK ATEM</li></ul>
       </article>
       <article class="card">
-        <h3>Outil de macros en C++</h3>
-        <p>Outil qui extrait et envoie les macros d'un mélangeur ATEM grâce au même SDK.</p>
+        <h3 data-i18n="macro.h">Outil de macros en C++</h3>
+        <p data-i18n="macro.p">Outil qui extrait et envoie les macros d'un mélangeur ATEM grâce au même SDK.</p>
         <ul class="tags"><li>C++</li><li>SDK ATEM</li></ul>
       </article>
     </div>
   </section>
 
   <section id="autres" class="block">
-    <h2>Autres projets</h2>
+    <h2 data-i18n="others.h2">Autres projets</h2>
     <div class="list">
       <article class="proj">
-        <div class="proj-head"><div><h3>LoL Typing Test</h3><p>Test de frappe sur le lore de Yunara (League of Legends), avec un retour visuel lettre par lettre et le calcul du WPM.</p></div><ul class="tags"><li>React</li><li>Vite</li><li>useReducer</li></ul></div>
-        <div class="actions"><a class="btn small" href="lol_typing_demo.html" data-demo="LoL Typing Test">Jouer à la démo</a></div>
-        <details><summary>Détails</summary><div class="detail"><ul><li>Texte à retranscrire en 60 secondes</li><li>Alertes visuelles à 20 s et 10 s</li><li>Mots corrects et incorrects soulignés</li><li>Historique des parties gardé dans le state global</li></ul><p><b>Architecture :</b> state management avec useReducer et Context API. Les actions START_TIMER, TICK, NEXT_WORD, END_GAME et RESTART sont gérées dans un reducer, et l'affichage est découpé en composants (Timer, WordDisplay, InputArea, Results).</p></div></details>
+        <div class="proj-head"><div><h3>LoL Typing Test</h3><p data-i18n="lol.p">Test de frappe sur le lore de Yunara (League of Legends), avec un retour visuel lettre par lettre et le calcul du WPM.</p></div><ul class="tags"><li>React</li><li>Vite</li><li>useReducer</li></ul></div>
+        <div class="actions"><a class="btn small" href="lol_typing_demo.html" data-demo="LoL Typing Test" data-i18n="btn.play">Jouer à la démo</a></div>
+        <details><summary data-i18n="details">Détails</summary><div class="detail" data-i18n="lol.d"><ul><li>Texte à retranscrire en 60 secondes</li><li>Alertes visuelles à 20 s et 10 s</li><li>Mots corrects et incorrects soulignés</li><li>Historique des parties gardé dans le state global</li></ul><p><b>Architecture :</b> state management avec useReducer et Context API. Les actions START_TIMER, TICK, NEXT_WORD, END_GAME et RESTART sont gérées dans un reducer, et l'affichage est découpé en composants (Timer, WordDisplay, InputArea, Results).</p></div></details>
       </article>
       <article class="proj">
-        <div class="proj-head"><div><h3>FoxCorrector</h3><p>Application de bureau qui corrige automatiquement des scripts Bash d'étudiants, pour les enseignants.</p></div><ul class="tags"><li>Python</li><li>Docker</li><li>CustomTkinter</li></ul></div>
-        <div class="actions"><a class="btn small" href="foxcorrector_demo.html" data-demo="FoxCorrector">Tester la démo</a></div>
-        <details><summary>Détails</summary><div class="detail"><ul><li>Chaque script tourne dans un conteneur Docker isolé (mémoire et CPU limités)</li><li>Analyse par mots-clés et structures de code</li><li>Détection de plagiat</li><li>Export des résultats en PDF ou CSV</li><li>Comptes utilisateurs, historique et statistiques</li></ul><p><b>Architecture :</b> interface CustomTkinter, puis logique métier (exercices, critères, évaluations), puis sandbox Docker. Le stockage des fichiers est chiffré.</p></div></details>
+        <div class="proj-head"><div><h3>FoxCorrector</h3><p data-i18n="fox.p">Application de bureau qui corrige automatiquement des scripts Bash d'étudiants, pour les enseignants.</p></div><ul class="tags"><li>Python</li><li>Docker</li><li>CustomTkinter</li></ul></div>
+        <div class="actions"><a class="btn small" href="foxcorrector_demo.html" data-demo="FoxCorrector" data-i18n="btn.test">Tester la démo</a></div>
+        <details><summary data-i18n="details">Détails</summary><div class="detail" data-i18n="fox.d"><ul><li>Chaque script tourne dans un conteneur Docker isolé (mémoire et CPU limités)</li><li>Analyse par mots-clés et structures de code</li><li>Détection de plagiat</li><li>Export des résultats en PDF ou CSV</li><li>Comptes utilisateurs, historique et statistiques</li></ul><p><b>Architecture :</b> interface CustomTkinter, puis logique métier (exercices, critères, évaluations), puis sandbox Docker. Le stockage des fichiers est chiffré.</p></div></details>
       </article>
       <article class="proj">
-        <div class="proj-head"><div><h3>App Le Petit Prince</h3><p>Application mobile pour une école primaire : actualités, galeries photos et calendrier des événements.</p></div><ul class="tags"><li>React Native</li><li>Expo Router</li><li>TypeScript</li></ul></div>
-        <div class="actions"><a class="btn small" href="petitprince_demo.html" data-demo="App Le Petit Prince">Tester la démo</a></div>
-        <details><summary>Détails</summary><div class="detail"><ul><li>Connexion avec option « Se souvenir de moi »</li><li>Articles avec recherche, photos et favoris</li><li>Galeries photos dépliables avec légendes</li><li>Favoris gardés sur le téléphone (AsyncStorage)</li><li>Thème clair ou sombre automatique</li></ul><p><b>Architecture :</b> Expo Router avec un écran de connexion, une barre d'onglets (accueil et favoris, articles, galeries, calendrier) et une fenêtre d'infos de l'école. Les données viennent d'une API REST authentifiée.</p></div></details>
+        <div class="proj-head"><div><h3 data-i18n="pp.h">App Le Petit Prince</h3><p data-i18n="pp.p">Application mobile pour une école primaire : actualités, galeries photos et calendrier des événements.</p></div><ul class="tags"><li>React Native</li><li>Expo Router</li><li>TypeScript</li></ul></div>
+        <div class="actions"><a class="btn small" href="petitprince_demo.html" data-demo="App Le Petit Prince" data-i18n="btn.test">Tester la démo</a></div>
+        <details><summary data-i18n="details">Détails</summary><div class="detail" data-i18n="pp.d"><ul><li>Connexion avec option « Se souvenir de moi »</li><li>Articles avec recherche, photos et favoris</li><li>Galeries photos dépliables avec légendes</li><li>Favoris gardés sur le téléphone (AsyncStorage)</li><li>Thème clair ou sombre automatique</li></ul><p><b>Architecture :</b> Expo Router avec un écran de connexion, une barre d'onglets (accueil et favoris, articles, galeries, calendrier) et une fenêtre d'infos de l'école. Les données viennent d'une API REST authentifiée.</p></div></details>
       </article>
       <article class="proj">
-        <div class="proj-head"><div><h3>Recherche de restaurants</h3><p>Carte Leaflet des restaurants dans un rayon de 2 km autour de n'importe quelle adresse en France.</p></div><ul class="tags"><li>JavaScript</li><li>Webpack</li><li>Leaflet</li></ul></div>
-        <div class="actions"><a class="btn small" href="restaurant_demo.html" data-demo="Recherche de restaurants">Tester la démo</a></div>
-        <details><summary>Détails</summary><div class="detail"><ul><li>Adresse transformée en coordonnées avec l'API Adresse (data.gouv.fr)</li><li>Restaurants récupérés avec Overpass (OpenStreetMap), 20 au maximum</li><li>Nom, cuisine, horaires et adresse affichés</li><li>Affichage adapté au téléphone</li></ul><p><b>Architecture :</b> programmation orientée objet avec trois classes : Restaurant (le modèle), APIService (géocodage et OSM) et ApplicationRestaurants (contrôleur et carte).</p></div></details>
+        <div class="proj-head"><div><h3 data-i18n="resto.h">Recherche de restaurants</h3><p data-i18n="resto.p">Carte Leaflet des restaurants dans un rayon de 2 km autour de n'importe quelle adresse en France.</p></div><ul class="tags"><li>JavaScript</li><li>Webpack</li><li>Leaflet</li></ul></div>
+        <div class="actions"><a class="btn small" href="restaurant_demo.html" data-demo="Recherche de restaurants" data-i18n="btn.test">Tester la démo</a></div>
+        <details><summary data-i18n="details">Détails</summary><div class="detail" data-i18n="resto.d"><ul><li>Adresse transformée en coordonnées avec l'API Adresse (data.gouv.fr)</li><li>Restaurants récupérés avec Overpass (OpenStreetMap), 20 au maximum</li><li>Nom, cuisine, horaires et adresse affichés</li><li>Affichage adapté au téléphone</li></ul><p><b>Architecture :</b> programmation orientée objet avec trois classes : Restaurant (le modèle), APIService (géocodage et OSM) et ApplicationRestaurants (contrôleur et carte).</p></div></details>
       </article>
       <article class="proj">
-        <div class="proj-head"><div><h3>Volleyball Scoring <span class="badge">Prix Sport, Trophée NSI 2024, Montpellier</span></h3><p>Fait en Terminale pour le Trophée NSI (thème du sport, juste avant les JO). Un compteur de score qui respecte les règles du volleyball.</p></div><ul class="tags"><li>Python</li><li>OBS</li></ul></div>
-        <div class="actions"><a class="btn small" target="_blank" rel="noopener" href="https://tube-sciences-technologies.apps.education.fr/w/5M5JWotQsYP16WZhsnu5jr">Voir la vidéo</a></div>
-        <details><summary>Détails</summary><div class="detail"><ul><li>À chaque point, le score est écrit dans un fichier texte</li><li>OBS lit ce fichier pour afficher le score dans la diffusion en direct</li><li>Utilisé pour diffuser un match, visible sur la chaîne YouTube de l'IMCA Provence</li></ul><p><b>Architecture :</b> le programme en Python met à jour le fichier texte, et le logiciel de diffusion le récupère.</p></div></details>
+        <div class="proj-head"><div><h3>Volleyball Scoring <span class="badge" data-i18n="volley.badge">Prix Sport, Trophée NSI 2024, Montpellier</span></h3><p data-i18n="volley.p">Fait en Terminale pour le Trophée NSI (thème du sport, juste avant les JO). Un compteur de score qui respecte les règles du volleyball.</p></div><ul class="tags"><li>Python</li><li>OBS</li></ul></div>
+        <div class="actions"><a class="btn small" target="_blank" rel="noopener" href="https://tube-sciences-technologies.apps.education.fr/w/5M5JWotQsYP16WZhsnu5jr" data-i18n="btn.video">Voir la vidéo</a></div>
+        <details><summary data-i18n="details">Détails</summary><div class="detail" data-i18n="volley.d"><ul><li>À chaque point, le score est écrit dans un fichier texte</li><li>OBS lit ce fichier pour afficher le score dans la diffusion en direct</li><li>Utilisé pour diffuser un match, visible sur la chaîne YouTube de l'IMCA Provence</li></ul><p><b>Architecture :</b> le programme en Python met à jour le fichier texte, et le logiciel de diffusion le récupère.</p></div></details>
       </article>
       <article class="proj">
-        <div class="proj-head"><div><h3>Agenda numérique</h3><p>Projet de BUT 1re année (S1) : un agenda pour gérer des événements, en C++.</p></div><ul class="tags"><li>C++</li></ul></div>
+        <div class="proj-head"><div><h3 data-i18n="agenda.h">Agenda numérique</h3><p data-i18n="agenda.p">Projet de BUT 1re année (S1) : un agenda pour gérer des événements, en C++.</p></div><ul class="tags"><li>C++</li></ul></div>
         
-        <details><summary>Détails</summary><div class="detail"><ul><li>Créer un événement</li><li>Supprimer un événement</li><li>Exporter et enregistrer les événements</li></ul><p><b>Architecture :</b> programmation orientée objet en C++, avec gestion des données.</p></div></details>
+        <details><summary data-i18n="details">Détails</summary><div class="detail" data-i18n="agenda.d"><ul><li>Créer un événement</li><li>Supprimer un événement</li><li>Exporter et enregistrer les événements</li></ul><p><b>Architecture :</b> programmation orientée objet en C++, avec gestion des données.</p></div></details>
       </article>
       <article class="proj">
-        <div class="proj-head"><div><h3>Calculatrice de polynômes</h3><p>Projet de BUT 1re année (S2) : une calculatrice pour manipuler des polynômes, en C++.</p></div><ul class="tags"><li>C++</li></ul></div>
+        <div class="proj-head"><div><h3 data-i18n="poly.h">Calculatrice de polynômes</h3><p data-i18n="poly.p">Projet de BUT 1re année (S2) : une calculatrice pour manipuler des polynômes, en C++.</p></div><ul class="tags"><li>C++</li></ul></div>
         
-        <details><summary>Détails</summary><div class="detail"><ul><li>Ajouter des polynômes</li><li>Faire la somme de plusieurs polynômes</li><li>Stocker les résultats à un indice donné</li></ul><p><b>Architecture :</b> programmation orientée objet en C++, avec des notions de maths appliquées.</p></div></details>
+        <details><summary data-i18n="details">Détails</summary><div class="detail" data-i18n="poly.d"><ul><li>Ajouter des polynômes</li><li>Faire la somme de plusieurs polynômes</li><li>Stocker les résultats à un indice donné</li></ul><p><b>Architecture :</b> programmation orientée objet en C++, avec des notions de maths appliquées.</p></div></details>
       </article>
     </div>
-    <p class="com"><b>Communication :</b> poster scientifique sur le voyage durable (badge Voyage Durable de Booking.com) et flyer du BUT Informatique d'Arles (parcours A, QR code).</p>
+    <p class="com" data-i18n="com.comm"><b>Communication :</b> poster scientifique sur le voyage durable (badge Voyage Durable de Booking.com) et flyer du BUT Informatique d'Arles (parcours A, QR code).</p>
   </section>
 
   <section id="parcours" class="block">
-    <h2>Parcours</h2>
+    <h2 data-i18n="path.h2">Parcours</h2>
     <div class="timeline">
-      <div><b>2024 – aujourd'hui</b><p>BUT Informatique, IUT d'Aix-Marseille (Arles), parcours A : développement applicatif.</p></div>
-      <div><b>Avril – juin 2026</b><p>Stage développeur de 12 semaines chez IMCA Provence, à Sorgues (détails plus haut).</p></div>
-      <div><b>Avril 2025</b><p>Coup de cœur des étudiants au concours Dev'Art de l'IUT, pour Anna's Resilience.</p></div>
-      <div><b>2024</b><p>Prix Sport au Trophée NSI à Montpellier, pour mon compteur de score de volleyball.</p></div>
-      <div><b>2021 – 2024</b><p>Bac au lycée Jean Vilar (Villeneuve-lès-Avignon), spécialités NSI et maths.</p></div>
+      <div><b data-i18n="tl1.b">2024 – aujourd'hui</b><p data-i18n="tl1.p">BUT Informatique, IUT d'Aix-Marseille (Arles), parcours A : développement applicatif.</p></div>
+      <div><b data-i18n="tl2.b">Avril – juin 2026</b><p data-i18n="tl2.p">Stage développeur de 12 semaines chez IMCA Provence, à Sorgues (détails plus haut).</p></div>
+      <div><b data-i18n="tl3.b">Avril 2025</b><p data-i18n="tl3.p">Coup de cœur des étudiants au concours Dev'Art de l'IUT, pour Anna's Resilience.</p></div>
+      <div><b>2024</b><p data-i18n="tl4.p">Prix Sport au Trophée NSI à Montpellier, pour mon compteur de score de volleyball.</p></div>
+      <div><b>2021 – 2024</b><p data-i18n="tl5.p">Bac au lycée Jean Vilar (Villeneuve-lès-Avignon), spécialités NSI et maths.</p></div>
     </div>
-    <p class="com"><b>Centres d'intérêt :</b> jeux vidéo, développement, volleyball, photographie, cinéma, musique, sport.</p>
+    <p class="com" data-i18n="com.interests"><b>Centres d'intérêt :</b> jeux vidéo, développement, volleyball, photographie, cinéma, musique, sport.</p>
   </section>
 
   <section id="competences" class="block">
-    <h2>Compétences</h2>
+    <h2 data-i18n="skills.h2">Compétences</h2>
     <div class="skills">
-      <img class="me" src="Image/leon-photo.jpg" alt="Photo de Léon Chacornac" width="320" height="410">
+      <img class="me" src="Image/leon-photo.jpg" data-i18n-alt="me.alt" alt="Photo de Léon Chacornac" width="320" height="410">
       <div class="skill-list">
         <div>
-          <h3>Jeux & 3D</h3>
-          <p><b>Godot</b> (Anna's Resilience), <b>Unity et C#</b> (scène FPS, Roll A Ball), <b>C++ et OpenGL</b> (chargement d'OBJ, éclairage de Phong).</p>
+          <h3 data-i18n="s1.h">Jeux & 3D</h3>
+          <p data-i18n="s1.p"><b>Godot</b> (Anna's Resilience), <b>Unity et C#</b> (scène FPS, Roll A Ball), <b>C++ et OpenGL</b> (chargement d'OBJ, éclairage de Phong).</p>
         </div>
         <div>
           <h3>Web</h3>
-          <p><b>HTML/CSS, JavaScript, TypeScript</b>, <b>React</b> avec Vite (LoL Typing Test), <b>Webpack</b>, <b>Bootstrap</b> et Leaflet pour la carte des restaurants. Je soigne aussi l'UI/UX.</p>
+          <p data-i18n="s2.p"><b>HTML/CSS, JavaScript, TypeScript</b>, <b>React</b> avec Vite (LoL Typing Test), <b>Webpack</b>, <b>Bootstrap</b> et Leaflet pour la carte des restaurants. Je soigne aussi l'UI/UX.</p>
         </div>
         <div>
           <h3>Mobile</h3>
-          <p><b>React Native avec Expo Router</b> : application de l'école Le Petit Prince, avec connexion, favoris et API REST.</p>
+          <p data-i18n="s3.p"><b>React Native avec Expo Router</b> : application de l'école Le Petit Prince, avec connexion, favoris et API REST.</p>
         </div>
         <div>
-          <h3>Back-end & données</h3>
-          <p><b>Node.js / Express</b> et <b>SQLite</b> (DAO, Factory), <b>MongoDB</b> et <b>Redis</b> en cours de NoSQL.</p>
+          <h3 data-i18n="s4.h">Back-end & données</h3>
+          <p data-i18n="s4.p"><b>Node.js / Express</b> et <b>SQLite</b> (DAO, Factory), <b>MongoDB</b> et <b>Redis</b> en cours de NoSQL.</p>
         </div>
         <div>
-          <h3>Outils & automatisation</h3>
-          <p><b>Python</b> (FoxCorrector, scoring volleyball), <b>Bash</b>, <b>Docker</b>, <b>Git/GitHub</b>, <b>Google Apps Script</b>, <b>WordPress</b>.</p>
+          <h3 data-i18n="s5.h">Outils & automatisation</h3>
+          <p data-i18n="s5.p"><b>Python</b> (FoxCorrector, scoring volleyball), <b>Bash</b>, <b>Docker</b>, <b>Git/GitHub</b>, <b>Google Apps Script</b>, <b>WordPress</b>.</p>
         </div>
         <div>
-          <h3>Matériel vidéo</h3>
-          <p><b>C# et C++ avec le SDK Blackmagic ATEM</b> pendant mon stage, pour piloter un mélangeur vidéo.</p>
+          <h3 data-i18n="s6.h">Matériel vidéo</h3>
+          <p data-i18n="s6.p"><b>C# et C++ avec le SDK Blackmagic ATEM</b> pendant mon stage, pour piloter un mélangeur vidéo.</p>
         </div>
       </div>
     </div>
@@ -199,21 +200,21 @@
 
   <section id="contact" class="block">
     <h2>Contact</h2>
-    <p>Un stage, un projet, une question ? Écris-moi. Je suis à Arles.</p>
+    <p data-i18n="contact.p">Un stage, un projet, une question ? Écris-moi. Je suis à Arles.</p>
     <div class="btns">
       <a class="btn main" href="mailto:leonchac.leonchac@gmail.com">leonchac.leonchac@gmail.com</a>
       <a class="btn" href="https://github.com/Yuu0210">GitHub</a>
-      <a class="btn" href="www.linkedin.com/in/léon-chacornac-05838238a">LinkedIn</a>
+      <a class="btn" href="https://www.linkedin.com/in/léon-chacornac-05838238a">LinkedIn</a>
     </div>
   </section>
 </main>
 
-<dialog id="demo" aria-label="Démo">
+<dialog id="demo" data-i18n-aria="demo.aria" aria-label="Démo">
   <div class="demo-bar">
     <strong id="demo-title"></strong>
-    <button type="button" id="demo-close">Fermer</button>
+    <button type="button" id="demo-close" data-i18n="demo.close">Fermer</button>
   </div>
-  <iframe id="demo-frame" title="Démo du projet"></iframe>
+  <iframe id="demo-frame" data-i18n-title="demo.frame" title="Démo du projet"></iframe>
 </dialog>
 
 <footer>© 2026 Léon Chacornac</footer>

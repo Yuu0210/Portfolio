@@ -16,6 +16,10 @@ h1,h2,h3{font-family:"Pixelify Sans",monospace;font-weight:700;line-height:1.1}
 .top nav{display:flex;gap:clamp(12px,2.5vw,32px);font-size:.95rem}
 .top nav a{color:var(--muted)}
 .top nav a:hover{color:var(--grass)}
+.top{gap:16px}
+.top nav{margin-left:auto}
+.lang{font:700 .85rem "DM Sans",sans-serif;color:var(--text);background:var(--night);border:2px solid var(--text);padding:.35rem .7rem;cursor:pointer;box-shadow:var(--px) var(--px) 0 var(--line)}
+.lang:hover{color:var(--grass);border-color:var(--grass)}
 
 .hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:96px clamp(16px,6vw,96px) 48px;overflow:hidden}
 #scene{position:absolute;inset:0;width:100%;height:100%}
