@@ -73,6 +73,44 @@
     island.add(box(0.04, 0.55, 0.32, 0x3b4d78, p[0], 0.8, p[1]));
   });
 
+  // Mini roll-a-ball : rampe, balle texturée et cube jaune
+  var R = 0.2, RAMP_L = 0.9, RAMP_H = 0.4, RAMP_Z = -0.6, X = 1.85;
+  var slope = Math.hypot(RAMP_L, RAMP_H);
+
+  var shape = new THREE.Shape();
+  shape.moveTo(0, 0);
+  shape.lineTo(RAMP_L, 0);
+  shape.lineTo(0, RAMP_H);
+  var ramp = new THREE.Mesh(new THREE.ExtrudeGeometry(shape, { depth: 0.5, bevelEnabled: false }), mat(0xc9d1de));
+  ramp.rotation.y = -Math.PI / 2;
+  ramp.position.set(X + 0.25, 0.3, RAMP_Z);
+
+  var texture = new THREE.TextureLoader().load('Image/leon-photo.jpg', function () {
+    if (reduce) renderer.render(scene, camera);
+  });
+  var ball = new THREE.Mesh(new THREE.SphereGeometry(R, 32, 24), new THREE.MeshLambertMaterial({ map: texture }));
+  var cube = box(0.18, 0.18, 0.18, 0xffd21f, X, 0.45, 0.75);
+  island.add(ramp, ball, cube);
+
+  /** Place la balle et le cube selon l'avancement u (0 à 1) de la boucle. */
+  function roll(u) {
+    var start = 0.15, end = slope + 0.18;
+    var k = Math.min(u / 0.7, 1);
+    var d = start + (end - start) * k * k;
+    if (d < slope) {
+      var f = d / slope;
+      ball.position.set(X, 0.3 + RAMP_H * (1 - f) + R * RAMP_L / slope, RAMP_Z + RAMP_L * f + R * RAMP_H / slope);
+    } else {
+      ball.position.set(X, 0.3 + R, RAMP_Z + RAMP_L + d - slope + R * RAMP_H / slope * Math.max(0, 1 - (d - slope) / 0.1));
+    }
+    ball.rotation.x = d / R;
+
+    var hit = Math.max(0, (u - 0.7) / 0.3);
+    cube.position.y = 0.45 + hit * 0.6;
+    cube.scale.setScalar(1 - hit);
+  }
+  roll(0);
+
   scene.add(island);
 
   var mx = 0, my = 0, baseY = 0;
@@ -109,6 +147,8 @@
     island.position.y = baseY + Math.sin(t * 2) * 0.15;
     fire.scale.setScalar(1 + Math.sin(t * 12) * 0.25);
     anna.position.y = 0.3 + Math.abs(Math.sin(t * 3)) * 0.03;
+    roll((t * 0.4) % 1);
+    cube.rotation.y = t * 3;
     renderer.render(scene, camera);
   })();
 })();
